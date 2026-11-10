@@ -255,8 +255,13 @@ class DBestWP_Modules_Woocommerce {
 		}
 		$order_number = (string) ( $payload['order_number'] ?? '' );
 		$email        = strtolower( trim( (string) ( $payload['email'] ?? '' ) ) );
+		$want_invoice = ! empty( $payload['include_invoice'] );
+		// 3.2.3: no order number but a ZIP / postal code -> find the order by
+		// billing e-mail + the postcode it shipped to (newest of the last 10).
+		$zip      = strtoupper( (string) preg_replace( '/[\s-]+/', '', (string) ( $payload['zip'] ?? '' ) ) );
+		$zip_mode = ( $order_number === '' && strlen( $zip ) >= 3 && strlen( $zip ) <= 12 );
 
-		if ( $order_number === '' || $email === '' ) {
+		if ( ( $order_number === '' && ! $zip_mode ) || $email === '' ) {
 			return new WP_REST_Response( array( 'ok' => false, 'error' => 'missing_fields' ), 400 );
 		}
 
@@ -265,11 +270,36 @@ class DBestWP_Modules_Woocommerce {
 		// order-numbers plugins, so we try BOTH). Order ID lookup is
 		// faster (single SQL); fallback walks all matching post titles.
 		$order = null;
-		if ( ctype_digit( $order_number ) ) {
+		if ( $zip_mode ) {
+			$candidates = wc_get_orders( array(
+				'billing_email' => $email,
+				'limit'         => 10,
+				'orderby'       => 'date',
+				'order'         => 'DESC',
+				'return'        => 'objects',
+			) );
+			foreach ( (array) $candidates as $candidate ) {
+				$postcode = $candidate->get_shipping_postcode();
+				if ( $postcode === '' ) {
+					$postcode = $candidate->get_billing_postcode();
+				}
+				$postcode = strtoupper( (string) preg_replace( '/[\s-]+/', '', (string) $postcode ) );
+				$same     = ( $postcode !== '' && $postcode === $zip );
+				// US ZIP+4 against a 5-digit ZIP.
+				if ( ! $same && preg_match( '/^\d{5}/', $postcode ) && preg_match( '/^\d{5}/', $zip ) ) {
+					$same = substr( $postcode, 0, 5 ) === substr( $zip, 0, 5 );
+				}
+				if ( $same ) {
+					$order = $candidate;
+					break;
+				}
+			}
+		}
+		if ( ! $order && ! $zip_mode && ctype_digit( $order_number ) ) {
 			$candidate = wc_get_order( (int) $order_number );
 			if ( $candidate ) $order = $candidate;
 		}
-		if ( ! $order ) {
+		if ( ! $order && ! $zip_mode ) {
 			// Sequential-order-numbers plugin support. Try meta key
 			// '_order_number' (the de-facto standard) before giving up.
 			//
@@ -299,7 +329,10 @@ class DBestWP_Modules_Woocommerce {
 		}
 
 		if ( ! $order ) {
-			return new WP_REST_Response( array( 'ok' => false, 'error' => 'not_found' ), 404 );
+			// zip_supported tells the SaaS this plugin version can look orders
+			// up by ZIP (older versions don't send it; the bot then asks for
+			// the order number instead).
+			return new WP_REST_Response( array( 'ok' => false, 'error' => 'not_found', 'zip_supported' => true ), 404 );
 		}
 
 		// Email verification — the load-bearing security check. ONLY
@@ -311,7 +344,7 @@ class DBestWP_Modules_Woocommerce {
 		if ( $billing_email === '' || $billing_email !== $email ) {
 			// Return 404 not 403 — denying the attacker the signal
 			// "this order exists, you just have the wrong email."
-			return new WP_REST_Response( array( 'ok' => false, 'error' => 'not_found' ), 404 );
+			return new WP_REST_Response( array( 'ok' => false, 'error' => 'not_found', 'zip_supported' => true ), 404 );
 		}
 
 		// Status labels — WC uses internal slugs ('processing', etc.);
@@ -339,10 +372,24 @@ class DBestWP_Modules_Woocommerce {
 				'date_created'   => $order->get_date_created()
 					? wp_date( 'M j', $order->get_date_created()->getTimestamp() )
 					: null,
+				// Exact placement time (ISO 8601); the SaaS shows it in the
+				// store's timezone on the order card. v3.2.1+.
+				'date_created_iso' => $order->get_date_created()
+					? $order->get_date_created()->format( 'c' )
+					: null,
+				// Destination for the "Ships to" row: city / state / country
+				// ONLY. Never the street, postcode, name or phone.
+				'ship_city'      => $order->get_shipping_city() ?: ( $order->get_billing_city() ?: null ),
+				'ship_state'     => $order->get_shipping_state() ?: ( $order->get_billing_state() ?: null ),
+				'ship_country'   => $order->get_shipping_country() ?: ( $order->get_billing_country() ?: null ),
 				'date_completed' => $order->get_date_completed()
 					? wp_date( 'M j', $order->get_date_completed()->getTimestamp() )
 					: null,
 				'tracking'       => $tracking,
+				// Invoice data, only when the SaaS asks for it (the shopper
+				// passed the email check above). The SaaS renders the PDF and
+				// hands the shopper a signed, expiring link.
+				'invoice'        => $want_invoice ? $this->invoice_payload( $order ) : null,
 				'total_paid'     => (bool) $order->is_paid(),
 			),
 		);
@@ -354,6 +401,52 @@ class DBestWP_Modules_Woocommerce {
 	 * plugin's meta keys first (most common), then a generic _tracking_
 	 * fallback. Returns null when nothing is found.
 	 */
+	/**
+	 * Line items, totals and billing block for a chat-issued invoice PDF.
+	 * Only returned to a lookup that already matched the billing email.
+	 */
+	private function invoice_payload( $order ) {
+		$items = array();
+		foreach ( $order->get_items() as $item ) {
+			$qty     = (int) $item->get_quantity();
+			$product = $item->get_product();
+			$items[] = array(
+				'name'    => $item->get_name(),
+				'variant' => null,
+				'sku'     => ( $product && $product->get_sku() ) ? $product->get_sku() : null,
+				'qty'     => $qty,
+				'unit'    => $qty > 0 ? round( ( (float) $item->get_total() + (float) $item->get_total_tax() ) / $qty, 2 ) : null,
+				'total'   => round( (float) $item->get_total() + (float) $item->get_total_tax(), 2 ),
+			);
+		}
+		$lines = array_values( array_filter( array(
+			$order->get_billing_company(),
+			$order->get_billing_address_1(),
+			$order->get_billing_address_2(),
+			trim( $order->get_billing_city() . ' ' . $order->get_billing_state() . ' ' . $order->get_billing_postcode() ),
+			$order->get_billing_country(),
+		) ) );
+		return array(
+			'order_number'   => (string) $order->get_order_number(),
+			'placed_at'      => $order->get_date_created() ? $order->get_date_created()->format( 'c' ) : null,
+			'currency'       => $order->get_currency(),
+			'payment_status' => $order->get_status(),
+			'paid'           => (bool) $order->is_paid(),
+			'items'          => $items,
+			'subtotal'       => round( (float) $order->get_subtotal(), 2 ),
+			'discount'       => round( (float) $order->get_total_discount(), 2 ),
+			'shipping'       => round( (float) $order->get_shipping_total() + (float) $order->get_shipping_tax(), 2 ),
+			'tax'            => round( (float) $order->get_total_tax(), 2 ),
+			'total'          => round( (float) $order->get_total(), 2 ),
+			'billing'        => array(
+				'name'  => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+				'lines' => $lines,
+				'email' => $order->get_billing_email(),
+			),
+			'store'          => array( 'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) ),
+		);
+	}
+
 	private function extract_tracking( $order ): ?array {
 		// WooCommerce Shipment Tracking plugin stores items in the
 		// '_wc_shipment_tracking_items' order meta as a serialized array.
