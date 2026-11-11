@@ -4,7 +4,7 @@ Tags: ai, chatbot, ai chatbot, customer support, lead generation
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.3
+Stable tag: 3.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ This plugin is intentionally lightweight. It does **three** things, well:
 2. **Choose** which chatbot to display on which pages of your site via simple display rules (homepage, blog posts, product pages, URL patterns)
 3. **Embed** the chatbot widget by emitting a single optimized script tag in the page footer — no theme edits, no shortcodes needed
 
-All the heavy lifting — AI model selection, system prompt configuration, lead-capture forms, integrations (WhatsApp, Telegram, webhooks, email notifications) — is handled in your DBestChatBot dashboard at dbestchatbot.com. Updates to the chatbot's behavior happen on the dashboard and apply instantly across every WordPress site connected to your workspace.
+All the heavy lifting — AI model selection, system prompt configuration, lead-capture forms, integrations (WhatsApp, webhooks, email notifications) — is handled in your DBestChatBot dashboard at dbestchatbot.com. Updates to the chatbot's behavior happen on the dashboard and apply instantly across every WordPress site connected to your workspace.
 
 = Why this lightweight design? =
 
@@ -31,8 +31,8 @@ The plugin itself is a small (~30 KB) shim: it stores your workspace credentials
 * AI chatbots powered by GPT, Claude, Gemini, or DeepSeek (your choice per chatbot)
 * Train chatbots on your website content automatically — no manual knowledge-base management
 * Lead capture with custom pre-chat fields
-* Forward conversations to email, WhatsApp, Telegram, or webhooks
-* Human takeover — a real team member can jump into a conversation when needed
+* Forward conversations to email, WhatsApp or webhooks
+* Human takeover: a real team member gets a push alert in the DBestChatBot iPhone or Android app and can jump into a conversation
 * Per-page display rules (different chatbot on /pricing vs. /support)
 * Conversation transcripts, analytics, lead inbox
 * Multi-language support
@@ -128,6 +128,9 @@ Yes — GPLv2 or later.
 3. The chatbot widget as it appears to your visitors
 
 == Changelog ==
+
+= 3.2.4 =
+* Telegram notifications have been retired. Live chat alerts now arrive as push notifications in the DBestChatBot app for iPhone and Android (or your browser), where you can take over any conversation with one tap.
 
 = 3.2.3 =
 * Order lookup: customers without their order number can find their order with the e-mail on the order and the ZIP or postal code it shipped to.

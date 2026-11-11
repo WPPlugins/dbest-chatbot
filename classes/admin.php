@@ -3,7 +3,7 @@
  * DBestWPChatBot — admin UI.
  *
  * v3.0 (2026-05-20): radically simplified. The plugin no longer has UI for
- * theme/color/AI engine/prechat/email/Telegram — those are all configured
+ * theme/color/AI engine/prechat/email — those are all configured
  * on the SaaS dashboard at dbestchatbot.com. The plugin's only jobs are:
  *
  *   1. Connect the WP site to a DBestChatBot workspace (OAuth-style flow)
@@ -481,7 +481,7 @@ class DBestWP_Admin {
 		<?php endif; ?>
 
 		<div style="background:#f3f4f6;border-radius:8px;padding:16px 20px;margin-top:24px;font-size:13px;color:#444;">
-			<strong>Where do I customize colors, prechat fields, AI engine, Telegram notifications, etc.?</strong><br>
+			<strong>Where do I customize colors, prechat fields, AI engine, notifications, etc.?</strong><br>
 			<span style="color:#666;">All visual + AI + notification configuration lives in your <a href="https://dbestchatbot.com/app/chatbots" target="_blank">DBestChatBot dashboard</a>. Open a chatbot there to change its appearance, welcome message, prechat form, AI model, and more. Changes take effect instantly — no plugin update needed.</span>
 		</div>
 		<?php

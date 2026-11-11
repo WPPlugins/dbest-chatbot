@@ -93,7 +93,7 @@ class DBestWP_Admin_Leads {
 			</div>
 
 			<p style="color: #6b7280; font-size: 13px;">
-				Visitors who shared contact info via your chatbot — pre-chat forms, WhatsApp, or Telegram.
+				Visitors who shared contact info via your chatbot — the conversation, pre-chat forms or WhatsApp.
 				Data lives on your DBestChatBot account at <a href="<?php echo esc_url( DBestWP_Connection::saas_url() . '/app/leads' ); ?>" target="_blank" rel="noopener">dbestchatbot.com/app/leads ↗</a>.
 			</p>
 

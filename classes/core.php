@@ -6,7 +6,7 @@
  *   3. Emit the SaaS widget <script> tag in the footer
  *
  * Everything else (AI completions, settings, theming, prechat forms,
- * notifications, lead capture, Telegram, etc.) is handled by the SaaS at
+ * notifications, lead capture, etc.) is handled by the SaaS at
  * dbestchatbot.com. The plugin holds NO chat data, NO API keys for AI
  * providers, NO database tables — it's a thin shim.
  *
