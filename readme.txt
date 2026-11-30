@@ -1,10 +1,10 @@
-=== DBest ChatBot ===
+=== DBestChatBot ===
 Contributors: ashez4u
 Tags: ai, chatbot, ai chatbot, customer support, lead generation
 Requires at least: 5.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.2.4
+Stable tag: 3.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ AI chatbot for your website. Captures leads, answers visitor questions, and hand
 
 == Description ==
 
-DBest ChatBot is the WordPress companion plugin for the DBestChatBot SaaS — an AI-powered chatbot platform that helps small and mid-size businesses convert more website visitors into leads and customers.
+DBestChatBot is the WordPress companion plugin for the DBestChatBot SaaS — an AI-powered chatbot platform that helps small and mid-size businesses convert more website visitors into leads and customers.
 
 This plugin is intentionally lightweight. It does **three** things, well:
 
@@ -49,7 +49,7 @@ The plugin itself is a small (~30 KB) shim: it stores your workspace credentials
 
 1. Upload the plugin files to `/wp-content/plugins/dbestwpchatbot/`, or install via the WordPress Plugins screen
 2. Activate the plugin through the **Plugins** menu in WordPress
-3. Go to **DBest ChatBot** in the admin sidebar
+3. Go to **DBestChatBot** in the admin sidebar
 4. Click **Connect to DBestChatBot** — you'll be sent to dbestchatbot.com to authorize, then bounced back automatically
 5. Pick which chatbot to display on which pages in the **Display Rules** section
 6. That's it — the chatbot is now live on your site
@@ -74,7 +74,7 @@ This plugin connects to the DBestChatBot SaaS at https://dbestchatbot.com to pro
 * Privacy Policy: https://dbestchatbot.com/legal/privacy
 
 = dbestchatbot.com — daily health-check report (opt-in, OFF by default) =
-* Opt-in: This is DISABLED by default. No health report is ever sent unless you explicitly enable it at DBest ChatBot → Settings → tick "Send daily health reports to DBestChatBot support". Untick at any time to stop.
+* Opt-in: This is DISABLED by default. No health report is ever sent unless you explicitly enable it at DBestChatBot → Settings → tick "Send daily health reports to DBestChatBot support". Untick at any time to stop.
 * When: once per day via WordPress's standard cron, only while enabled
 * What: POST to `/api/v1/wp/health-report` with the result of the plugin's 5 internal diagnostic checks
 * Why: lets our support team see broken installs before customers complain — reduces support resolution time
@@ -93,7 +93,7 @@ Everything except the WordPress display rules is configured on dbestchatbot.com.
 
 = My visitors can't see the chatbot — why? =
 
-Open **DBest ChatBot** in your WordPress admin. The **Health Check panel** at the top runs five diagnostics and tells you exactly what to fix. The most common cause is a caching layer (SiteGround Optimizer, WP Rocket, etc.) serving cached HTML from before you connected the plugin. The panel has a one-click **"Purge all caches"** button that fixes this.
+Open **DBestChatBot** in your WordPress admin. The **Health Check panel** at the top runs five diagnostics and tells you exactly what to fix. The most common cause is a caching layer (SiteGround Optimizer, WP Rocket, etc.) serving cached HTML from before you connected the plugin. The panel has a one-click **"Purge all caches"** button that fixes this.
 
 = Does this plugin work with caching plugins? =
 
@@ -129,6 +129,9 @@ Yes — GPLv2 or later.
 
 == Changelog ==
 
+= 3.2.5 =
+* The plugin name is now written DBestChatBot, the same as in the app stores and on dbestchatbot.com. No functional change.
+
 = 3.2.4 =
 * Telegram notifications have been retired. Live chat alerts now arrive as push notifications in the DBestChatBot app for iPhone and Android (or your browser), where you can take over any conversation with one tap.
 
@@ -143,7 +146,7 @@ Yes — GPLv2 or later.
 * Order status card now shows when the order was placed (date and time) and where it ships to (city and state only). The chatbot never receives the street address, name or phone from the order.
 
 = 3.2.0 =
-* DBest ChatBot is now on the WordPress.org plugin directory — updates arrive through WordPress like any other directory plugin.
+* DBestChatBot is now on the WordPress.org plugin directory — updates arrive through WordPress like any other directory plugin.
 * Fix: The Leads tab now shows leads for the chatbot this site actually displays (from your Display Rules), instead of whichever chatbot the connection happened to bind to. Agencies running multiple chatbots from one account now see the right leads per site.
 * No functional change to the chatbot widget.
 

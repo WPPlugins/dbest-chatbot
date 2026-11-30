@@ -1,6 +1,6 @@
 <?php
 /**
- * DBest ChatBot — Plugin Health Check
+ * DBestChatBot — Plugin Health Check
  *
  * Runs five diagnostics that catch the most common reasons a chatbot
  * installation looks "broken" to the customer:

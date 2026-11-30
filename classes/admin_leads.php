@@ -18,7 +18,7 @@ class DBestWP_Admin_Leads {
 	}
 
 	/**
-	 * Register the Leads submenu under the main DBest ChatBot top-level menu.
+	 * Register the Leads submenu under the main DBestChatBot top-level menu.
 	 * (Top-level menu is registered in DBestWP_Admin::register_menu()).
 	 */
 	public function register_submenu() {

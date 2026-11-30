@@ -1,7 +1,7 @@
 <?php
 /**
  * Chatbot module — auto-injects the SaaS widget on each page following the
- * Display Rules configured in WP-Admin → DBest ChatBot.
+ * Display Rules configured in WP-Admin → DBestChatBot.
  *
  * v3.0 (2026-05-20): rule-based per-page chatbot selection. v2.x always
  * showed the "connected chatbot" everywhere. Now admins can:

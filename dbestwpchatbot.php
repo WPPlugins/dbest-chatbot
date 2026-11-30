@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       DBest ChatBot
+ * Plugin Name:       DBestChatBot
  * Plugin URI:        https://dbestchatbot.com/wordpress
  * Description:       Connect your WordPress site to a DBestChatBot workspace and embed a fully-configured AI chatbot in one click. All chatbot settings (AI model, persona, lead capture, integrations) are managed on dbestchatbot.com.
- * Version:           3.2.4
+ * Version:           3.2.5
  * Requires at least: 5.7
  * Requires PHP:      7.4
  * Author:            DBestChatBot
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'DBESTWP_VERSION', '3.2.4' );
+define( 'DBESTWP_VERSION', '3.2.5' );
 define( 'DBESTWP_PREFIX', 'dbestwp' );
 define( 'DBESTWP_DOMAIN', 'dbest-chatbot' );
 define( 'DBESTWP_ENTRY', __FILE__ );

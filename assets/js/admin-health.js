@@ -1,5 +1,5 @@
 /**
- * DBest ChatBot — Health Check admin panel.
+ * DBestChatBot — Health Check admin panel.
  *
  * Three behaviors:
  *   1. "Phone home" toggle — optimistic AJAX flip of the daily-ping

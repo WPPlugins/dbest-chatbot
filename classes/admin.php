@@ -161,8 +161,8 @@ class DBestWP_Admin {
 
 	public static function register_menu() {
 		add_menu_page(
-			'DBest ChatBot',
-			'DBest ChatBot',
+			'DBestChatBot',
+			'DBestChatBot',
 			'manage_options',
 			'dbestwp-settings',
 			array( __CLASS__, 'render_page' ),
@@ -271,7 +271,7 @@ class DBestWP_Admin {
 
 		echo '<div class="wrap" style="max-width:900px;">';
 		echo '<h1 style="display:flex;align-items:center;gap:10px;">';
-		echo '<span class="dashicons dashicons-format-chat" style="color:#7c3aed;"></span> DBest ChatBot';
+		echo '<span class="dashicons dashicons-format-chat" style="color:#7c3aed;"></span> DBestChatBot';
 		echo '</h1>';
 
 		self::render_notice( $msg );

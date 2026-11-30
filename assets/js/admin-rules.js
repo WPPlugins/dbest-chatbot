@@ -1,5 +1,5 @@
 /**
- * DBest ChatBot — Display Rules admin page.
+ * DBestChatBot — Display Rules admin page.
  *
  * Wires the "Add URL rule" button so the merchant can keep tacking on
  * pattern → chatbot rows without re-saving the page first.
